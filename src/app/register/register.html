@@ -1,0 +1,61 @@
+
+<div class="form-container">
+    <h2>Register</h2>
+<form [formGroup]="register" (ngSubmit)="registerSubmit()" >
+    <!-- name -->
+         <div>
+      <mat-form-field >
+    <mat-label>Name</mat-label>
+    <input formControlName="name"  type="text" matInput required >
+    <mat-error *ngIf="name.errors?.['required']">name is required</mat-error>
+  
+</mat-form-field>
+    </div>
+    <!-- email -->
+    <div>
+      <mat-form-field >
+    <mat-label>Email</mat-label>
+    <input formControlName="email" type="email" matInput required >
+    <mat-error *ngIf="email.errors?.['required']">email is required</mat-error>
+    <mat-error *ngIf="email.errors?.['pattern']">Enter a valid email!</mat-error>
+  
+</mat-form-field>
+    </div>
+    <!-- user name -->
+         <div>
+      <mat-form-field >
+    <mat-label>User Name</mat-label>
+    <input formControlName="userName" type="text" matInput required >
+    <mat-error *ngIf="userName.errors?.['required']">user name is required</mat-error>
+    <mat-error *ngIf="userName.errors?.['pattern']">Enter a valid user name</mat-error>
+   
+</mat-form-field>
+    </div>
+    <!-- password -->
+    <div>
+      <mat-form-field >
+    <mat-label>Password</mat-label>
+    <input formControlName="password" required  type="password" matInput required >
+    <mat-error *ngIf="password?.errors?.['required']">Enter the password</mat-error>
+    <mat-error *ngIf="password?.errors?.['pattern']">Enter a valid password</mat-error>
+   
+</mat-form-field>
+</div>
+    <!-- confirm password -->
+         <div>
+      <mat-form-field >
+    <mat-label>Confirm Password</mat-label>
+    <input formControlName="confirmPassword" required  type="password" matInput required >
+   <mat-error *ngIf="register.errors?.['passwordMissMatch']">Password Not Match!</mat-error>
+</mat-form-field>
+         
+  <div>
+    <!-- submit -->
+   <button  matButton="elevated">Register</button>
+   </div>
+  </div>
+</form>
+<h5 class="mt-4">
+ Already have an account? <a routerLink="/login">Login</a>
+</h5>
+</div>

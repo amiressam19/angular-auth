@@ -1,0 +1,30 @@
+
+<div class="form-container">
+    <h2>Login</h2>
+<form #loginForm="ngForm" (ngSubmit)="submitLoginForm(loginForm)"  novalidate>
+    <div>
+      <mat-form-field >
+    <mat-label>Email</mat-label>
+    <input [(ngModel)]="login.email" name="email" #email="ngModel" type="email" matInput pattern="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" required >
+    <!-- <mat-error *ngIf="isSubmation && email.errors">you have an error</mat-error> -->
+    <mat-error *ngIf="isSubmation && email.errors?.['required']">Email is required!</mat-error>
+     <mat-error *ngIf="isSubmation && email.errors?.['pattern']">Enter a valid email!</mat-error>
+    
+</mat-form-field>
+    </div>
+    <div>
+      <mat-form-field >
+    <mat-label>Password</mat-label>
+    <input [(ngModel)]="login.password" name="password" #password="ngModel" required  type="password" matInput required >
+      <mat-error *ngIf="isSubmation && password.errors">you have an error</mat-error>
+    <mat-error *ngIf="isSubmation && password.errors?.['required']">Enter the Password</mat-error>
+  </mat-form-field>
+  <div>
+   <button  matButton="elevated">Login</button>
+   </div>
+  </div>
+</form>
+<h5 class="mt-4">
+ Don't have an account? <a routerLink="/register">Register</a>
+</h5>
+</div>
